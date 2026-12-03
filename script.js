@@ -1,5 +1,5 @@
 // Endereço da API Python (Flask)
-const API_URL = "https://localhost:5000/itens";
+const API_URL = "http://localhost:5000/itens";
 
 //Ao carregar a página. busca os itens e configura o formulário
 document.addEventListener("DOMContentLoaded", () => {
@@ -65,7 +65,7 @@ async function cadastrarItem(evento) {
 
     const resposta = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content_Type" : "application/json" },
+        headers: { "Content_Type": "application/json" },
         body: JSON.stringify(novoItem) // Converte objeto JS para texto JSON
     });
 
@@ -111,6 +111,6 @@ async function deletarItem(id) {
     if (resposta.ok) {
         carregarItens();
     } else {
-        return jsonify(lista), 200
+        alert ("Erro ao excluir o item.");
     }
 }
